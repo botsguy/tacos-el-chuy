@@ -1,0 +1,437 @@
+/* ===== FONT FAMILY OVERRIDES ===== */
+        /* Bangers for all headings, Nunito for body text */
+        h1, h2, h3, h4, h5, h6, .bangers-font {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 0.05em;
+        }
+        
+        body, p, span, a, button, input {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* ===== COLOR VARIABLES ===== */
+        :root {
+            --crimson: #8B0000;
+            --crimson-bright: #CC0000;
+            --orange: #FF6B00;
+            --gold: #FFB800;
+            --cream: #FFF5E6;
+            --black: #0d0000;
+        }
+
+        /* ===== ANIMATED GRADIENT BORDER BAR (Top) ===== */
+        /* Scrolling gradient animation: red → orange → gold → red */
+        .gradient-bar-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #8B0000, #CC0000, #FF6B00, #FFB800, #8B0000);
+            background-size: 200% 100%;
+            animation: gradientScroll 6s linear infinite;
+            z-index: 9999;
+        }
+
+        @keyframes gradientScroll {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        /* ===== EMBER PARTICLE ANIMATION ===== */
+        /* Floating upward particles with random drift, orange/gold colors */
+        .ember {
+            position: absolute;
+            bottom: 0;
+            pointer-events: none;
+            border-radius: 50%;
+            animation: float-up linear infinite;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) translateX(var(--drift, 0px));
+            }
+        }
+
+        /* ===== EMOJI ORBIT ANIMATIONS ===== */
+        /* Floating taco, chili, fire with rotation and orbit */
+        .emoji-float {
+            animation: emoji-orbit 8s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        .emoji-float-1 {
+            animation: emoji-orbit-1 12s ease-in-out infinite;
+        }
+
+        .emoji-float-2 {
+            animation: emoji-orbit-2 14s ease-in-out infinite;
+        }
+
+        .emoji-float-3 {
+            animation: emoji-orbit-3 16s ease-in-out infinite;
+        }
+
+        @keyframes emoji-orbit-1 {
+            0%, 100% { transform: translateX(0) translateY(0) rotate(0deg); }
+            25% { transform: translateX(60px) translateY(-40px) rotate(90deg); }
+            50% { transform: translateX(0) translateY(-80px) rotate(180deg); }
+            75% { transform: translateX(-60px) translateY(-40px) rotate(270deg); }
+        }
+
+        @keyframes emoji-orbit-2 {
+            0%, 100% { transform: translateX(0) translateY(0) rotate(0deg); }
+            25% { transform: translateX(-70px) translateY(-50px) rotate(-90deg); }
+            50% { transform: translateX(0) translateY(-100px) rotate(-180deg); }
+            75% { transform: translateX(70px) translateY(-50px) rotate(-270deg); }
+        }
+
+        @keyframes emoji-orbit-3 {
+            0%, 100% { transform: translateX(0) translateY(0) rotate(0deg); }
+            25% { transform: translateX(50px) translateY(30px) rotate(45deg); }
+            50% { transform: translateX(0) translateY(60px) rotate(90deg); }
+            75% { transform: translateX(-50px) translateY(30px) rotate(135deg); }
+        }
+
+        /* ===== FIRE GRADIENT TEXT ===== */
+        /* Gold → Orange → Red gradient for hero title */
+        .fire-gradient-text {
+            background: linear-gradient(135deg, #FFB800, #FF6B00, #CC0000, #8B0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 107, 0, 0.5);
+        }
+
+        /* ===== PULSING BOX SHADOW (CTA Buttons) ===== */
+        /* Glowing pulse effect on primary CTAs */
+        .pulse-glow {
+            animation: pulse-glow-animation 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow-animation {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(255, 107, 0, 0.5), 0 0 20px rgba(255, 107, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(255, 107, 0, 0.8), 0 0 40px rgba(255, 107, 0, 0.5);
+            }
+        }
+
+        /* ===== GLOWING RING ANIMATION (Logo) ===== */
+        /* Animated pulsing glow around logo circle */
+        .glow-ring {
+            animation: glow-ring-pulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes glow-ring-pulse {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(255, 107, 0, 0.4), inset 0 0 15px rgba(255, 107, 0, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(255, 107, 0, 0.8), inset 0 0 25px rgba(255, 107, 0, 0.4);
+            }
+        }
+
+        @keyframes glowRing {
+            0%, 100% {
+                box-shadow: 0 0 60px rgba(255, 107, 0, 0.8), 0 0 120px rgba(255, 107, 0, 0.4);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 80px rgba(255, 107, 0, 1), 0 0 150px rgba(255, 107, 0, 0.6);
+                transform: scale(1.02);
+            }
+        }
+
+        /* ===== BOUNCING MAP PIN ===== */
+        /* Animated bounce effect on location pin */
+        .bounce-pin {
+            animation: bounce-pin-animation 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce-pin-animation {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-15px) scale(1.1);
+            }
+        }
+
+        /* ===== SPINNING GRADIENT BORDER (Lead Capture Card) ===== */
+        /* Rotating gradient border animation */
+        .spinning-border {
+            position: relative;
+            background: rgba(13, 0, 0, 0.8);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .spinning-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFB800, #FF6B00, #CC0000, #8B0000, #FFB800);
+            background-size: 300% 300%;
+            border-radius: inherit;
+            animation: spin-border 3s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes spin-border {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== SCROLL FADE-IN REVEAL ===== */
+        /* Fade up animation triggered by IntersectionObserver */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== MENU CARD HOVER EFFECTS ===== */
+        /* Scale + border glow on hover */
+        .menu-card {
+            background: rgba(20, 5, 5, 0.7);
+            border: 2px solid rgba(255, 107, 0, 0.4);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: scale(1.05) translateY(-8px);
+            border-color: var(--orange);
+            box-shadow: 0 0 25px rgba(255, 107, 0, 0.6), 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ===== NAV ANIMATED UNDERLINE ===== */
+        /* Animated underline on nav link hover */
+        .nav-link {
+            position: relative;
+            text-decoration: none;
+            color: var(--cream);
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ===== PARALLALLAX HERO EFFECT ===== */
+        /* Subtle parallax movement on hero section */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* ===== SMOOTH SCROLL ===== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===== GRADIENT OVERLAY ===== */
+        .gradient-overlay {
+            background: radial-gradient(circle at center, #8B0000 0%, #0d0000 70%);
+        }
+
+        /* ===== GRID TEXTURE OVERLAY ===== */
+        .grid-texture {
+            background-image: 
+                linear-gradient(rgba(255, 107, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 107, 0, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* ===== DARK GLASS EFFECT ===== */
+        .glass-dark {
+            background: rgba(20, 5, 5, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 0, 0.2);
+            border-radius: 12px;
+        }
+
+        /* ===== FIRE GRADIENT BUTTON ===== */
+        .fire-gradient-btn {
+            background: linear-gradient(135deg, #FFB800, #FF6B00, #CC0000);
+            color: #0d0000;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .fire-gradient-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.8);
+        }
+
+        /* ===== MEAT CHOICE PILLS ===== */
+        .meat-pill {
+            background: rgba(139, 0, 0, 0.7);
+            color: var(--gold);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 2px;
+            border: 1px solid rgba(255, 107, 0, 0.5);
+        }
+
+        /* ===== BADGE STYLING ===== */
+        .badge-pill {
+            background: rgba(255, 107, 0, 0.9);
+            color: #0d0000;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* ===== GALLERY MASONRY ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            grid-auto-rows: 250px;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-column: span 1;
+            grid-row: span 2;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 107, 0, 0.8);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            opacity: 1;
+        }
+
+        /* ===== FORM INPUT STYLING ===== */
+        .form-input {
+            background: rgba(20, 5, 5, 0.8);
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            color: var(--cream);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: 'Nunito', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 15px rgba(255, 107, 0, 0.5);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 245, 230, 0.5);
+        }
+
+        /* ===== SUCCESS MESSAGE ===== */
+        .success-message {
+            background: rgba(34, 197, 94, 0.2);
+            border: 2px solid #22c55e;
+            color: #86efac;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== RESPONSIVE ADJUSTMENTS ===== */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            h2 {
+                font-size: 1.75rem;
+            }
+            .gallery-item:nth-child(1) {
+                grid-column: span 1;
+            }
+        }
+
+        /* ===== QR CODE GLOW ===== */
+        .qr-glow {
+            animation: qr-glow-animation 2s ease-in-out infinite;
+        }
+
+        @keyframes qr-glow-animation {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(255, 107, 0, 0.8);
+            }
+        }
