@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+    <!-- FAVICON AND OG IMAGE -->
+    
+    
+
+    <!-- ============================================================================ -->
+    <!-- GOOGLE FONTS: Bangers (headings), Nunito (body) -->
+    <!-- ============================================================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ============================================================================ -->
+    <!-- TAILWIND CSS CDN -->
+    <!-- ============================================================================ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    
+
+<!-- SEO Meta Tags -->
+<title>Tacos El Chuy — Best Tacos in Phoenix 🌮</title>
+<meta name="description" content="Authentic street tacos, asada fries, burritos &amp; more. 27th Ave &amp; Jomax, North Phoenix. Open 7 days a week!" />
+<meta name="keywords" content="best tacos phoenix" />
+<meta property="og:title" content="Tacos El Chuy — Best Tacos in Phoenix 🌮" />
+<meta property="og:description" content="Authentic street tacos, asada fries, burritos &amp; more. 27th Ave &amp; Jomax, North Phoenix. Open 7 days a week!" />
+<meta property="og:image" content="https://assets.cdn.filesafe.space/ZiuXc4bDJwX8Lgp46RtH/media/69c35a39ab2203740382f6bb.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Tacos El Chuy — Best Tacos in Phoenix 🌮" />
+<meta name="twitter:description" content="Authentic street tacos, asada fries, burritos &amp; more. 27th Ave &amp; Jomax, North Phoenix. Open 7 days a week!" />
+<meta name="twitter:image" content="https://assets.cdn.filesafe.space/ZiuXc4bDJwX8Lgp46RtH/media/69c35a39ab2203740382f6bb.png" />
+<link rel="icon" href="https://assets.cdn.filesafe.space/ZiuXc4bDJwX8Lgp46RtH/media/69c35a39ab2203740382f6bb.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="https://assets.cdn.filesafe.space/ZiuXc4bDJwX8Lgp46RtH/media/69c35a39ab2203740382f6bb.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="https://assets.cdn.filesafe.space/ZiuXc4bDJwX8Lgp46RtH/media/69c35a39ab2203740382f6bb.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://assets.cdn.filesafe.space/ZiuXc4bDJwX8Lgp46RtH/media/69c35a39ab2203740382f6bb.png" />
+<!-- End SEO Meta Tags -->
+
+<script data-gate>
+(function(){
+  var slug='2h4FbXD';var apiBase='https://paymegpt.com';var currency='USD';var presets=[2500,5000,10000,25000];var minAmt=100;var maxAmt=1000000;var thankYouMsg='Thank you for your generous donation!';
+  function fmtD(c){return new Intl.NumberFormat('en-US',{style:'currency',currency:currency}).format(c/100);}
+  window.__processDonation=function(amountCents,email,donorName,donorMessage){
+    if(!amountCents||amountCents<minAmt){alert('Minimum donation is '+fmtD(minAmt));return Promise.reject('below_min');}
+    if(amountCents>maxAmt){alert('Maximum donation is '+fmtD(maxAmt));return Promise.reject('above_max');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/donation/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:donorName||'',amountCents:amountCents,message:donorMessage||'',successUrl:successBase+'?donation=success&email='+encodeURIComponent(email)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?donation=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process donation');throw new Error(d.error);}
+    });
+  };
+  window.__donationConfig={currency:currency,presets:presets,minAmount:minAmt,maxAmount:maxAmt,formatAmount:fmtD};
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('donation')==='success'){
+      var overlay=document.createElement('div');overlay.id='donation-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">'+thankYouMsg+'</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">Your donation has been processed successfully.</p><button onclick="this.closest(\'#donation-success-overlay\').remove();window.history.replaceState({},\'\',window.location.pathname);" style="padding:12px 32px;font-size:16px;font-weight:600;background:#16a34a;color:white;border:none;border-radius:8px;cursor:pointer;">Continue</button></div>';
+      document.body.appendChild(overlay);
+    }
+  });
+})();
+</script>
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=2529');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='2h4FbXD';
+  var apiBase='https://paymegpt.com';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">Thank you for purchasing '+pName.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'.</p><button onclick="document.getElementById(\'payment-success-overlay\').remove();window.history.replaceState({},\'\',window.location.pathname);" style="padding:12px 32px;font-size:16px;font-weight:600;background:#16a34a;color:white;border:none;border-radius:8px;cursor:pointer;">Continue</button></div>';
+      document.body.appendChild(overlay);
+    }
+  });
+})();
+</script>  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-black text-cream" style="background-color: var(--black);">
+
+    <!-- ============================================================================ -->
+    <!-- ANIMATED GRADIENT BORDER BAR (Top) -->
+    <!-- Purpose: Eye-catching animated gradient stripe at top of viewport -->
+    <!-- Features: Scrolling gradient animation (red→orange→gold), fixed positioning -->
+    <!-- ============================================================================ -->
+    <div class="gradient-bar-top"></div>
+
+    <!-- ============================================================================ -->
+    <!-- FIXED NAVIGATION BAR -->
+    <!-- Features: Dark semi-transparent nav with blur backdrop, logo, links, CTA -->
+    <!-- Nav Links: Menu, Gallery, Hours, Join Fam with animated underline hover -->
+    <!-- CTA: "FIND US" button with orange-red gradient, pill-shaped -->
+    <!-- ============================================================================ -->
+    <nav class="fixed top-4 left-0 right-0 z-50 px-4 md:px-8 py-3" style="background: rgba(13, 0, 0, 0.85); backdrop-filter: blur(10px);">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo - Removed as requested -->
+            <div class="flex items-center gap-2"></div>
+            
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#menu" class="nav-link text-sm font-semibold uppercase">Menu</a>
+                <a href="#gallery" class="nav-link text-sm font-semibold uppercase">Gallery</a>
+                <a href="#hours" class="nav-link text-sm font-semibold uppercase">Hours</a>
+                <a href="#contact" class="nav-link text-sm font-semibold uppercase">Join Fam</a>
+            </div>
+            
+            <!-- CTA Button -->
+            <button class="fire-gradient-btn px-6 py-2 rounded-full text-sm font-bold uppercase pulse-glow" onclick="document.getElementById('hours').scrollIntoView({behavior: 'smooth'});">
+                📍 FIND US
+            </button>
+        </div>
+    </nav>
+
+    <!-- ============================================================================ -->
+    <!-- HERO SECTION (Full Viewport Height) -->
+    <!-- Features: Dark radial gradient, grid texture overlay, 35 ember particles -->
+    <!-- Floating emoji decorations with orbit animations, giant fire-gradient title -->
+    <!-- Subtitle, tagline, dual CTA buttons, location text -->
+    <!-- ============================================================================ -->
+    <section id="hero" class="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-20 parallax-bg" data-section="hero">
+        <!-- Background Gradient -->
+        <div class="absolute inset-0 gradient-overlay"></div>
+        
+        <!-- Grid Texture Overlay -->
+        <div class="absolute inset-0 grid-texture"></div>
+        
+        <!-- Ember Particles Container -->
+        <div id="ember-container" class="absolute inset-0 pointer-events-none"></div>
+        
+        <!-- Floating Emoji Decorations -->
+        <div class="absolute top-20 left-10 text-6xl emoji-float-1">🌮</div>
+        <div class="absolute top-40 right-20 text-5xl emoji-float-2">🌶️</div>
+        <div class="absolute bottom-40 left-20 text-6xl emoji-float-3">🔥</div>
+        <div class="absolute bottom-20 right-10 text-5xl emoji-float-1">🌮</div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 md:px-8 max-w-4xl mx-auto">
+            <!-- Logo Replacement -->
+            <img src="https://assets.cdn.filesafe.space/ZiuXc4bDJwX8Lgp46RtH/media/69c35a39ab2203740382f6bb.png" alt="Tacos El Chuy" style="width:320px;height:320px;object-fit:contain;filter:drop-shadow(0 0 50px rgba(255,107,0,0.9));border-radius:50%;display:block;margin:0 auto 10px;" />
+            
+            <!-- Subtitle -->
+            <p class="text-xl md:text-3xl font-semibold mb-4" style="color: var(--gold);">
+                Best Tacos in Phoenix 🌮
+            </p>
+            
+            <!-- Tagline -->
+            <p class="text-sm md:text-lg mb-8" style="color: var(--cream);">
+                Authentic Street Tacos · North Phoenix · Since Day One
+            </p>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-col md:flex-row gap-4 justify-center mb-8">
+                <button class="fire-gradient-btn px-8 py-4 rounded-full text-lg font-bold uppercase pulse-glow" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'});">
+                    🌮 VIEW MENU
+                </button>
+                <button class="px-8 py-4 rounded-full text-lg font-bold uppercase border-2 transition hover:scale-105" style="border-color: var(--gold); color: var(--gold);" onclick="document.getElementById('hours').scrollIntoView({behavior: 'smooth'});">
+                    📍 FIND US
+                </button>
+            </div>
+            
+            <!-- Location Text -->
+            <p class="text-sm md:text-base" style="color: rgba(255, 245, 230, 0.8);">
+                27th Ave & Jomax · North Phoenix, AZ · In front of the fire station 🚒
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================================================ -->
+    <!-- MENU SECTION -->
+    <!-- Features: Dark bg with subtle gradient, filter buttons (All/Tacos/Fries/Drinks) -->
+    <!-- Responsive grid (auto-fill minmax 280px), menu cards with scale+glow hover -->
+    <!-- Cards include: emoji icon, Bangers title, description, meat choice pills, badges -->
+    <!-- ============================================================================ -->
+    <section id="menu" class="w-full py-20 md:py-32 px-4 md:px-8" style="background: linear-gradient(135deg, rgba(139, 0, 0, 0.1), rgba(13, 0, 0, 0.9));" data-section="menu">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <h2 class="bangers-font text-4xl md:text-5xl font-bold text-center mb-4" style="color: var(--gold);">
+                THE MENU 🔥
+            </h2>
+            <p class="text-center mb-12" style="color: rgba(255, 245, 230, 0.7);">
+                Authentic street food made with fire
+            </p>
+            
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button class="filter-btn px-6 py-2 rounded-full font-semibold uppercase text-sm transition" data-filter="all" style="background: var(--orange); color: var(--black);">
+                    All
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full font-semibold uppercase text-sm transition" data-filter="tacos" style="background: rgba(255, 107, 0, 0.3); color: var(--cream);">
+                    Tacos & Mains
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full font-semibold uppercase text-sm transition" data-filter="fries" style="background: rgba(255, 107, 0, 0.3); color: var(--cream);">
+                    Fries
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full font-semibold uppercase text-sm transition" data-filter="drinks" style="background: rgba(255, 107, 0, 0.3); color: var(--cream);">
+                    Drinks
+                </button>
+            </div>
+            
+            <!-- Menu Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-auto" id="menu-grid">
+                
+                <!-- TACOS & MAINS -->
+                
+                <!-- Street Tacos -->
+                <div class="menu-card p-6 reveal-section" data-cat="tacos">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🌮</span>
+                        <span class="badge-pill">⭐ Most Popular</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">Street Tacos</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Pico de Gallo, Cabbage, Cilantro, Salsa
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="meat-pill">Carne Asada</span>
+                        <span class="meat-pill">Al Pastor</span>
+                        <span class="meat-pill">Pollo Asada</span>
+                        <span class="meat-pill">Mixta</span>
+                    </div>
+                </div>
+                
+                <!-- Quesadilla -->
+                <div class="menu-card p-6 reveal-section" data-cat="tacos">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🫓</span>
+                        <span class="badge-pill">Meat or Cheese</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">Quesadilla</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Melted cheese, pico de gallo, your choice of meat
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="meat-pill">Meat</span>
+                        <span class="meat-pill">Cheese</span>
+                    </div>
+                </div>
+                
+                <!-- Caramelos -->
+                <div class="menu-card p-6 reveal-section" data-cat="tacos">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🥙</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">Caramelos</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Mini quesadillas, crispy & packed with meat
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="meat-pill">Carne Asada</span>
+                        <span class="meat-pill">Al Pastor</span>
+                    </div>
+                </div>
+                
+                <!-- Torta -->
+                <div class="menu-card p-6 reveal-section" data-cat="tacos">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🥪</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">Torta</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Sandwich with lettuce, tomato, melted cheese
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="meat-pill">Carne Asada</span>
+                        <span class="meat-pill">Al Pastor</span>
+                    </div>
+                </div>
+                
+                <!-- Taco Bowl -->
+                <div class="menu-card p-6 reveal-section" data-cat="tacos">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🥗</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">Taco Bowl</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Rice, beans, lettuce, tomato, cheese, sour cream, guac, pico
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="meat-pill">Carne Asada</span>
+                    </div>
+                </div>
+                
+                <!-- Papaloka -->
+                <div class="menu-card p-6 reveal-section" data-cat="tacos">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🥔</span>
+                        <span class="badge-pill">Fan Favorite</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">Papaloka</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Baked potato, cheese, sour cream, butter
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="meat-pill">Carne Asada</span>
+                    </div>
+                </div>
+                
+                <!-- Burrito -->
+                <div class="menu-card p-6 reveal-section" data-cat="tacos">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🌯</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">Burrito</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Cheese, beans, rice wrapped in a warm tortilla
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="meat-pill">Carne Asada</span>
+                        <span class="meat-pill">Al Pastor</span>
+                    </div>
+                </div>
+                
+                <!-- California Burrito -->
+                <div class="menu-card p-6 reveal-section" data-cat="tacos">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🌯</span>
+                        <span class="badge-pill">🔥 Full Works</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">California Burrito</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Cheese, beans, rice, fries, sour cream, pico
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="meat-pill">Carne Asada</span>
+                    </div>
+                </div>
+                
+                <!-- FRIES -->
+                
+                <!-- French Fries -->
+                <div class="menu-card p-6 reveal-section" data-cat="fries">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🍟</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">French Fries</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Classic golden crispy fries
+                    </p>
+                </div>
+                
+                <!-- Buffalo Chicken Fries -->
+                <div class="menu-card p-6 reveal-section" data-cat="fries">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🐔</span>
+                        <span class="badge-pill">🔥 Spicy</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">Buffalo Chicken Fries</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Buffalo tenders, melted cheese, El Chuy sauce
+                    </p>
+                </div>
+                
+                <!-- Asada Fries -->
+                <div class="menu-card p-6 reveal-section" data-cat="fries">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🍟</span>
+                        <span class="badge-pill">⭐ Legendary</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">Asada Fries</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Choice of meat, pico, sour cream, guac, nacho cheese, mozzarella, El Chuy sauce
+                    </p>
+                </div>
+                
+                <!-- Nacho Cheese Fries -->
+                <div class="menu-card p-6 reveal-section" data-cat="fries">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🧀</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">Nacho Cheese Fries</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Smothered in melted nacho cheese
+                    </p>
+                </div>
+                
+                <!-- DRINKS -->
+                
+                <!-- Drinks -->
+                <div class="menu-card p-6 reveal-section" data-cat="drinks">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-4xl">🥤</span>
+                    </div>
+                    <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">Drinks</h3>
+                    <p class="text-sm mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                        Arizona Tea, Coke, Diet Coke, Sprite, Water
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================================ -->
+    <!-- FOOD GALLERY SECTION -->
+    <!-- Features: Very dark bg, CSS grid masonry-style layout (3 cols, staggered) -->
+    <!-- 6 gallery items with gradient backgrounds and food emojis -->
+    <!-- Hover: zoom scale(1.05), overlay with dish name in Bangers gold, orange glow -->
+    <!-- ============================================================================ -->
+    <section id="gallery" class="w-full py-20 md:py-32 px-4 md:px-8" style="background-color: rgba(13, 0, 0, 0.95);" data-section="gallery">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <h2 class="bangers-font text-4xl md:text-5xl font-bold text-center mb-12" style="color: var(--gold);">
+                THE REAL DEAL 📸
+            </h2>
+            
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                
+                <!-- Item 1: Carne Asada Fries (2 cols) -->
+                <div class="gallery-item reveal-section" style="background: linear-gradient(135deg, #8B0000, #FF6B00);">
+                    <div class="gallery-item-overlay">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">🍟</div>
+                            <h3 class="bangers-font text-2xl font-bold" style="color: var(--gold);">Carne Asada Fries</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 2: Quesadilla -->
+                <div class="gallery-item reveal-section" style="background: linear-gradient(135deg, #FF6B00, #8B0000);">
+                    <div class="gallery-item-overlay">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">🫓</div>
+                            <h3 class="bangers-font text-2xl font-bold" style="color: var(--gold);">Quesadilla</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 3: Street Tacos -->
+                <div class="gallery-item reveal-section" style="background: linear-gradient(135deg, #8B6914, #FF6B00);">
+                    <div class="gallery-item-overlay">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">🌮</div>
+                            <h3 class="bangers-font text-2xl font-bold" style="color: var(--gold);">Street Tacos</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 4: Caramelos (2 rows) -->
+                <div class="gallery-item reveal-section" style="background: linear-gradient(135deg, #CC0000, #8B0000);">
+                    <div class="gallery-item-overlay">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">🥙</div>
+                            <h3 class="bangers-font text-2xl font-bold" style="color: var(--gold);">Caramelos</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 5: Tacos de Buche -->
+                <div class="gallery-item reveal-section" style="background: linear-gradient(135deg, #8B0000, #CC0000);">
+                    <div class="gallery-item-overlay">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">🌮</div>
+                            <h3 class="bangers-font text-2xl font-bold" style="color: var(--gold);">Tacos de Buche</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 6: Quesadilla de Asada -->
+                <div class="gallery-item reveal-section" style="background: linear-gradient(135deg, #FF6B00, #FFB800);">
+                    <div class="gallery-item-overlay">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">🫓</div>
+                            <h3 class="bangers-font text-2xl font-bold" style="color: var(--black);">Quesadilla Asada</h3>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================================ -->
+    <!-- HOURS & LOCATION SECTION -->
+    <!-- Features: Dark crimson-tinted bg, two-column layout -->
+    <!-- LEFT: Hours card with days/times, green "OPEN 7 Days" badge -->
+    <!-- RIGHT: Location card with bouncing pin, address, GET DIRECTIONS button -->
+    <!-- ============================================================================ -->
+    <section id="hours" class="w-full py-20 md:py-32 px-4 md:px-8" style="background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(13, 0, 0, 0.9));" data-section="hours">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="bangers-font text-4xl md:text-5xl font-bold text-center mb-12" style="color: var(--gold);">
+                HOURS & LOCATION
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Hours Card -->
+                <div class="glass-dark p-8 reveal-section" style="border-color: var(--orange);">
+                    <h3 class="bangers-font text-2xl font-bold mb-6" style="color: var(--gold);">Hours</h3>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between">
+                            <span class="bangers-font font-semibold" style="color: var(--gold);">Mon - Thu</span>
+                            <span style="color: rgba(255, 245, 230, 0.8);">10:00 AM - 10:00 PM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="bangers-font font-semibold" style="color: var(--gold);">Friday</span>
+                            <span style="color: rgba(255, 245, 230, 0.8);">10:00 AM - 11:00 PM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="bangers-font font-semibold" style="color: var(--gold);">Saturday</span>
+                            <span style="color: rgba(255, 245, 230, 0.8);">9:00 AM - 11:00 PM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="bangers-font font-semibold" style="color: var(--gold);">Sunday</span>
+                            <span style="color: rgba(255, 245, 230, 0.8);">9:00 AM - 10:00 PM</span>
+                        </div>
+                    </div>
+                    <div class="badge-pill" style="background: rgba(34, 197, 94, 0.3); color: #86efac; border: 1px solid #22c55e;">
+                        ● OPEN 7 Days
+                    </div>
+                </div>
+                
+                <!-- Location Card -->
+                <div class="glass-dark p-8 flex flex-col items-center justify-center text-center reveal-section" style="border-color: var(--orange);">
+                    <div class="bounce-pin text-6xl mb-4">📍</div>
+                    <h3 class="bangers-font text-3xl font-bold mb-2" style="color: var(--gold);">27TH AVE & JOMAX</h3>
+                    <p class="text-lg mb-2" style="color: rgba(255, 245, 230, 0.8);">North Phoenix, Arizona</p>
+                    <p class="text-sm mb-6" style="color: rgba(255, 245, 230, 0.7);">In front of the fire station 🚒</p>
+                    <a href="https://www.google.com/maps/search/27th+Ave+Jomax+Phoenix+AZ" target="_blank" class="fire-gradient-btn px-6 py-3 rounded-full font-bold uppercase text-sm">
+                        GET DIRECTIONS
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================================ -->
+    <!-- LEAD CAPTURE SECTION (Email Signup) -->
+    <!-- Features: Crimson gradient bg, centered card with spinning gradient border -->
+    <!-- Form: Embedded Paymegpt Iframe -->
+    <!-- ============================================================================ -->
+    <section id="contact" class="w-full py-20 md:py-32 px-4 md:px-8" style="background: linear-gradient(135deg, #8B0000, #CC0000);" data-section="contact">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="bangers-font text-4xl md:text-5xl font-bold text-center mb-4" style="color: var(--cream);">
+                GET THE HOOKUP 🌶️
+            </h2>
+            <p class="text-center mb-12 text-lg" style="color: rgba(255, 245, 230, 0.9);">
+                Join The El Chuy Fam 🔥
+            </p>
+            
+            <!-- Form Card with Spinning Border -->
+            <div class="spinning-border p-8 md:p-12 rounded-lg">
+                <p class="text-center mb-8" style="color: rgba(255, 245, 230, 0.8);">
+                    Sign up & get exclusive deals, new menu drops & specials first
+                </p>
+                
+                <!-- Paymegpt Embedded Form -->
+                <iframe
+                    src="https://paymegpt.com/forms/x40i2f77"
+                    style="width: 100%; min-height: 500px; border: none; background: transparent;"
+                    scrolling="auto"
+                    allowtransparency="true">
+                </iframe>
+                
+                <p class="text-center text-xs mt-6" style="color: rgba(255, 245, 230, 0.6);">
+                    No spam. Just tacos. 🌶️
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================================ -->
+    <!-- QR CODE SECTION -->
+    <!-- Features: Updated with real QR image and caption text -->
+    <!-- ============================================================================ -->
+    <section class="w-full py-20 md:py-32 px-4 md:px-8 bg-black reveal-section" data-section="qr">
+        <div class="max-w-md mx-auto text-center">
+            <h2 class="bangers-font text-3xl md:text-4xl font-bold mb-8" style="color: var(--gold);">
+                SCAN FOR FULL MENU
+            </h2>
+            
+            <!-- QR Code -->
+            <a href="https://paymegpt.com/forms/x40i2f77" target="_blank" style="display:block;text-align:center;">
+              <img 
+                src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fpaymegpt.com%2Fforms%2Fx40i2f77&color=0d0000&bgcolor=ffffff&qzone=2&format=png&ecc=H" 
+                alt="Scan to Join El Chuy Fam" 
+                style="width:220px;height:220px;border-radius:12px;display:block;margin:0 auto;border:4px solid #FF6B00;"
+              />
+            </a>
+            
+            <p class="mt-8 text-lg" style="color: var(--gold);">
+                Scan to Join the El Chuy Fam & Get Exclusive Deals 🌶️
+            </p>
+            <p class="text-sm mt-2" style="color: rgba(255, 245, 230, 0.7);">
+                Links directly to our signup form
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================================================ -->
+    <!-- INSTAGRAM / SOCIAL SECTION -->
+    <!-- Features: Giant Bangers orange text with Instagram handle -->
+    <!-- Social icon buttons (Instagram, Phone, Location) with hover effects -->
+    <!-- "Tag us in your taco pics!" call-to-action -->
+    <!-- ============================================================================ -->
+    <section class="w-full py-16 md:py-24 px-4 md:px-8 bg-black reveal-section" data-section="social">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="bangers-font text-5xl md:text-6xl font-bold mb-8" style="color: var(--orange);">
+                @tacos_el_chuy
+            </h2>
+            
+            <!-- Social Buttons -->
+            <div class="flex justify-center gap-6 mb-8 flex-wrap">
+                <a href="https://paymegpt.com/agents/67590650" target="_blank" class="fire-gradient-btn px-6 py-3 rounded-full font-bold uppercase text-sm hover:scale-110 transition">
+                    Chat With Chuy Bot 🤖
+                </a>
+                <a href="https://instagram.com/tacos_el_chuy" target="_blank" class="fire-gradient-btn px-6 py-3 rounded-full font-bold uppercase text-sm hover:scale-110 transition">
+                    📷 Instagram
+                </a>
+                <a href="tel:+1234567890" class="px-6 py-3 rounded-full font-bold uppercase text-sm border-2 transition hover:scale-110" style="border-color: var(--orange); color: var(--orange);">
+                    📞 Call Us
+                </a>
+                <a href="https://www.google.com/maps/search/27th+Ave+Jomax+Phoenix+AZ" target="_blank" class="px-6 py-3 rounded-full font-bold uppercase text-sm border-2 transition hover:scale-110" style="border-color: var(--gold); color: var(--gold);">
+                    📍 Location
+                </a>
+            </div>
+            
+            <p class="text-lg" style="color: rgba(255, 245, 230, 0.8);">
+                Tag us in your taco pics! Use #TacosElChuy
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================================================ -->
+    <!-- FOOTER -->
+    <!-- Features: Dark bg, logo, tagline, emoji divider, address, copyright -->
+    <!-- ============================================================================ -->
+    <footer class="w-full py-12 px-4 md:px-8 border-t" style="background-color: rgba(13, 0, 0, 0.95); border-color: rgba(255, 107, 0, 0.2);">
+        <div class="max-w-4xl mx-auto text-center">
+            <h3 class="bangers-font text-2xl font-bold mb-2" style="color: var(--gold);">
+                TACOS EL CHUY 🌮
+            </h3>
+            <p class="mb-4" style="color: rgba(255, 245, 230, 0.8);">
+                Best Tacos in Phoenix Since Day One
+            </p>
+            <p class="text-2xl mb-4" style="color: var(--orange);">
+                🌮 🌶️ 🔥
+            </p>
+            <p class="text-sm mb-6" style="color: rgba(255, 245, 230, 0.7);">
+                27th Ave & Jomax · North Phoenix, AZ · In front of the fire station
+            </p>
+            <p class="text-xs" style="color: rgba(255, 245, 230, 0.5);">
+                © 2026 Tacos El Chuy. All rights reserved. 🔥
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============================================================================ -->
+    <!-- JAVASCRIPT: Ember Particles, Menu Filter, Scroll Reveal -->
+    <!-- ============================================================================ -->
+    
+
+    <script src="https://paymegpt.com/widget.js" data-widget="67590650" async></script>
+    <script>
+      window.PayMeGPTConfig = {
+        widgetId: '67590650',
+        type: 'voice_launcher',
+        primaryColor: '#FF6B00',
+        position: 'bottom-right',
+        label: 'Talk to Chuy Bot',
+        icon: 'mic',
+        startButtonText: 'Start',
+        stopButtonText: 'Stop',
+        theme: 'dark',
+        customFooterText: 'Powered by PayMeGPT'
+      };
+    </script>
+    <script src="https://paymegpt.com/widget.js" data-config="PayMeGPT"></script>
+
+    
+  <script src="script.js"></script>
+</body>
+</html></html>
